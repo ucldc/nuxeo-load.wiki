@@ -55,7 +55,7 @@ Parsing and transforming the metadata is obviously the most labor-intensive part
 
 ## Troubleshooting
 
-The errors that you get back from the Nuxeo API when loading are often not very helpful. I would usually get a generic HTTP 500 error. In the case of loading metadata, his almost always indicates that your metadata isn't formatted correctly. I'd usually correct it by a process of elimination, but you could certainly make smarter use of the [ucldc-schema](https://registry.cdlib.org/documentation/docs/dams/ucldc-schema/) to programmatically transform the metadata, rather than the kind of janky way I've been doing it!
+The errors that you get back from the Nuxeo API when loading are often not very helpful. I would usually get a generic HTTP 500 error. In the case of loading metadata, this almost always indicates that it isn't formatted correctly. I'd usually correct it by a process of elimination, but you could certainly make smarter use of the [ucldc-schema](https://registry.cdlib.org/documentation/docs/dams/ucldc-schema/) to programmatically transform the metadata, rather than the kind of janky way I've been doing it!
 
 
 
