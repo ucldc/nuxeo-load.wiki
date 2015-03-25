@@ -20,12 +20,12 @@ At its most basic, this entails using pynux's [pifolder](http://ucldc.github.io/
       --target_path /asset-library/UCM/ \
       --folderish_type SampleCustomPicture
 
-This assumes that the /asset-library/UCM/MercedMugbook folder does not exist on Nuxeo yet. If the folder does already exist, use the _--skip_root_folder_creation_ option like so:
+This assumes that the /asset-library/UCM/MercedMugbook folder does not exist on Nuxeo yet. If the folder does already exist, use the _--skip_root_folder_creation_ option and change the folderish_type to _Organization_ like so:
 
     pifolder --leaf_type SampleCustomPicture \
       --input_path /apps/content/new_path/UCM/MercedMugbook \
       --target_path /asset-library/UCM/ \
-      --folderish_type SampleCustomPicture \
+      --folderish_type Organization \
       --skip_root_folder_creation
 
 #### Prep Files for Loading
@@ -53,9 +53,20 @@ Take the [halberstadt.py](https://github.com/ucldc/nuxeo-load/blob/master/mets/h
 
 Parsing and transforming the metadata is obviously the most labor-intensive part of the process, and my scripts are not exactly optimized for reuse, but hopefully they should give you some idea of how to go about things. 
 
+### Alternate Method for parsing and transforming metadata: XML -> XML
+
+The above method takes a mets.xml file, parses it, and transforms it straight into a python dict, which [update_nuxeo_properties](http://ucldc.github.io/pynux/#pynux.utils.Nuxeo.update_nuxeo_properties) function accepts. 
+
+Another possibility would be to take the mets.xml file and somehow (XSLT?) transform it into ucldc-nuxeo-friendly XML. This ucldc-nuxeo-friendly XML would look just like the XML that you have been producing using Talend. Then you would take this XML file and load it into Nuxeo using the [update_collection](https://github.com/ucldc/nuxeo-load/blob/master/REST-loader/update_collection) script.
+
 ## Troubleshooting
 
-The errors that you get back from the Nuxeo API when loading are often not very helpful. I would usually get a generic HTTP 500 error. In the case of loading metadata, this almost always indicates that it isn't formatted correctly. I'd usually correct it by a process of elimination, but you could certainly make smarter use of the [ucldc-schema](https://registry.cdlib.org/documentation/docs/dams/ucldc-schema/) to programmatically transform the metadata, rather than the kind of janky way I've been doing it!
+The errors that you get back from the Nuxeo API when loading are often not very helpful. I would usually get a generic HTTP 500 error. In the case of loading metadata, this almost always indicates that it isn't formatted correctly. I'd usually correct it by a process of elimination, but you could certainly make smarter use of the ucldc schema to programmatically transform the metadata, rather than the kind of janky way I've been doing it!
+
+The schema is accessible in a couple of places: 
+
+* [ucldc-schema](https://registry.cdlib.org/documentation/docs/dams/ucldc-schema/)
+* _nuxeo-stg.cdlib.org:/apps/nuxeo/nuxeo/nxserver/schemas/ucldc_schema.xsd_ (this is what nuxeo is actually running against)
 
 
 
