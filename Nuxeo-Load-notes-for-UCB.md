@@ -49,7 +49,7 @@ Take the [halberstadt.py](https://github.com/ucldc/nuxeo-load/blob/master/mets/h
 1. [iterates over a directory of mets XML files](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L15-17), each of which contains the metadata for an object in this collection
 1. [parses the metadata, and transforms it](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L21-23) into a ucldc-friendly python dictionary
 1. [determines the nuxeo path](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L27-29) of the object in question
-1. [passes](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L35) the _python dict_ and the _path_ you obtained in the steps above to _update_nuxeo_properties_
+1. [passes](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L35) the python dict and the path you obtained in the steps above to _update_nuxeo_properties_
 
 Parsing and transforming the metadata is obviously the most labor-intensive part of the process, and my scripts are not exactly optimized for reuse, but hopefully they should give you some idea of how to go about things. 
 
