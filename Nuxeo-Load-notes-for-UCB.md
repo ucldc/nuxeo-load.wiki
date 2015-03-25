@@ -51,6 +51,12 @@ Take the [halberstadt.py](https://github.com/ucldc/nuxeo-load/blob/master/mets/h
 1. [determines the nuxeo path](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L27-29) of the object in question
 1. [passes the python dict and the path to update_nuxeo_properties](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L35)
 
+Parsing and transforming the metadata is obviously the most labor-intensive part of the process, and my scripts are not exactly optimized for reuse, but hopefully they should give you some idea of how to go about things. 
+
+## Troubleshooting
+
+The errors that you get back from the Nuxeo API when loading are often not very helpful. I would usually get a generic HTTP 500 error. This almost always indicates that your metadata isn't formatted correctly. I'd usually correct it by a process of elimination, but you could certainly make smarter use of the [ucldc-schema](https://registry.cdlib.org/documentation/docs/dams/ucldc-schema/) to programmatically transform the metadata, rather than the kind of janky way I've been doing it!
+
 
 
 
