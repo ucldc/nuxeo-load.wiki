@@ -25,7 +25,7 @@ This assumes that the /asset-library/UCM/MercedMugbook folder does not exist on 
     pifolder --leaf_type SampleCustomPicture \
       --input_path /apps/content/new_path/UCM/MercedMugbook \
       --target_path /asset-library/UCM/ \
-      --folderish_type SampleCustomPicture
+      --folderish_type SampleCustomPicture \
       --skip_root_folder_creation
 
 #### Prep Files for Loading
