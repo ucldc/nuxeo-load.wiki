@@ -46,7 +46,7 @@ This basically entails using the pynux-utils [update_nuxeo_properties](http://uc
 
 Take the [halberstadt.py](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py) script, for example. This does the following:
 
-1. [iterates over a directory of XML files](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L17), each of which contains the metadata for an object in this collection
+1. [iterates over a directory of XML files](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L15-17), each of which contains the metadata for an object in this collection
 1. [parses the metadata, and transforms it](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L21-23) into a ucldc-friendly python dictionary
 1. [determines the nuxeo path](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L27-29) of the object in question
 1. [passes the python dict and the path to update_nuxeo_properties](https://github.com/ucldc/nuxeo-load/blob/master/mets/halberstadt/halberstadt.py#L35)
