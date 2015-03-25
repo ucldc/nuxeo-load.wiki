@@ -51,7 +51,7 @@ Parsing and transforming the metadata is obviously the most labor-intensive part
 
 The above method takes a mets.xml file, parses it, and transforms it straight into a python dict, which the [update_nuxeo_properties](http://ucldc.github.io/pynux/#pynux.utils.Nuxeo.update_nuxeo_properties) function accepts. 
 
-Another possibility would be to take the mets.xml file and somehow (XSLT?) transform it into ucldc-nuxeo-friendly XML. This ucldc-nuxeo-friendly XML would look just like the XML that you have been producing using Talend. Then you would take this XML file and load it into Nuxeo using the [update_collection](https://github.com/ucldc/nuxeo-load/blob/master/REST-loader/update_collection) script.
+Another possibility would be to take the mets.xml file and somehow (XSLT?) transform it into ucldc-nuxeo-friendly XML. This ucldc-nuxeo-friendly XML would look just like the XML that you have been producing using Talend. Then you would take this XML file and load it into Nuxeo using the [update_collection](https://github.com/ucldc/nuxeo-load/blob/master/REST-loader/update_collection) script. This script takes the XML, parses it, and transforms it into a python dict, which it then passes to [update_nuxeo_properties](http://ucldc.github.io/pynux/#pynux.utils.Nuxeo.update_nuxeo_properties).
 
 ## Troubleshooting
 
