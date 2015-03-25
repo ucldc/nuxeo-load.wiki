@@ -11,8 +11,6 @@ This all assumes you're working on nuxeo-stg.cdlib.org, which has Nuxeo and pynu
 
 ## Load Files
 
-### Simple
-
 At its most basic, this entails using pynux's [pifolder](http://ucldc.github.io/pynux/#pifolder) command to load a folder of content. For example:
 
     pifolder --leaf_type SampleCustomPicture \
@@ -36,10 +34,6 @@ In any case, we hard link the files into a new, organized directory structure ra
 
 In general, the "raw" files are in /apps/content/raw_path and the organized/hardlinked files are in /apps/content_new_path.
 
-## Complex 
-
-The above instructions assume that the folder of content you're dealing with is all simple objects, i.e. a directory of image files with no nested components. Complex objects can get pretty hairy to load programmatically, depending. Let's assume you don't have to deal with that for now -- but let me know if you do...
-
 ## Load Metadata
 
 This basically entails using the pynux-utils [update_nuxeo_properties](http://ucldc.github.io/pynux/#pynux.utils.Nuxeo.update_nuxeo_properties) function to "update" the metadata on an existing object in Nuxeo.
@@ -55,7 +49,7 @@ Parsing and transforming the metadata is obviously the most labor-intensive part
 
 ### Alternate Method for parsing and transforming metadata: XML -> XML
 
-The above method takes a mets.xml file, parses it, and transforms it straight into a python dict, which [update_nuxeo_properties](http://ucldc.github.io/pynux/#pynux.utils.Nuxeo.update_nuxeo_properties) function accepts. 
+The above method takes a mets.xml file, parses it, and transforms it straight into a python dict, which the [update_nuxeo_properties](http://ucldc.github.io/pynux/#pynux.utils.Nuxeo.update_nuxeo_properties) function accepts. 
 
 Another possibility would be to take the mets.xml file and somehow (XSLT?) transform it into ucldc-nuxeo-friendly XML. This ucldc-nuxeo-friendly XML would look just like the XML that you have been producing using Talend. Then you would take this XML file and load it into Nuxeo using the [update_collection](https://github.com/ucldc/nuxeo-load/blob/master/REST-loader/update_collection) script.
 
@@ -68,6 +62,9 @@ The schema is accessible in a couple of places:
 * [ucldc-schema](https://registry.cdlib.org/documentation/docs/dams/ucldc-schema/)
 * _nuxeo-stg.cdlib.org:/apps/nuxeo/nuxeo/nxserver/schemas/ucldc_schema.xsd_ (this is what nuxeo is actually running against)
 
+## Complex Objects
+
+The above instructions assume that the folder of content you're dealing with is all simple objects, i.e. a directory of image files with no nested components. Complex objects can get pretty hairy to load programmatically, depending. Let's assume you don't have to deal with that for now -- but let me know if you do...
 
 
 
